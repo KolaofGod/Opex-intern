@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Opex Internships</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden; /* stops horizontal scroll */
+        }
+
+        .blob {
+            position: absolute;
+            top: -2.5rem;
+            left: -5rem;
+            border-radius: 9999px;
+            width: 12rem;
+            height: 12rem;
+            background-color: #bfdbfe;
+            opacity: 0.7;
+            mix-blend-mode: multiply;
+            filter: blur(24px);
+        }
+
+        main {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-bottom: 3rem;
+            padding-top: 6rem;
+            text-align: center;
+        }
+
+        .abba {
+            position: absolute;
+            bottom: -2.5rem;
+            right: -5rem;
+            border-radius: 9999px;
+            width: 12rem;
+            height: 12rem;
+            background-color: #ddd6fe;
+            opacity: 0.7;
+            mix-blend-mode: multiply;
+            filter: blur(24px);
+        }
+
+        .launch {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 1.5rem;
+            font-size: 3rem;
+            line-height: 1;
+            font-weight: 800;
+
+            @media (min-width: 768px) {
+                font-size: 4.5rem;
+                line-height: 1;
+            }
+        }
+
+        .abu {
+            margin-bottom: 3rem;
+            max-width: 56rem;
+            font-size: 1.125rem;
+            line-height: 1.625;
+            color: #4b5563;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+
+            @media (min-width: 768px) {
+                font-size: 1.25rem;
+                line-height: 1.75rem;
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .cta-buttons {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-block;/* shrink to content */
+            min-width: 180px;  /* medium size */
+            max-width: 280px;  /* prevents over-expansion */
+            text-align: center; /* centers text inside */
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Primary button */
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Secondary button */
+        .btn-secondary {
+            background: var(--button-secondary-light);
+            color: var(--text-light);
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .btn-secondary:hover {
+            background: var(--button-secondary-hover-light);
+            transform: scale(1.05);
+        }
+
+        .button-wrapper {
+        text-align: center; /* keeps buttons centered */
+        margin-top: 2rem;
+        }
+
+        .cta-container {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .cta-button {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 9999px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9fafb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .why-opex {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .why-opex h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .why-opex h2 span {
+            color: #6366f1;
+        }
+
+        .why-opex p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .icon span {
+            font-size: 36px;
+            color: #fff;
+        }
+
+        .bg-blue {
+            background: #dbeafe;
+        }
+
+        .bg-purple {
+            background: #ede9fe;
+        }
+
+        .bg-green {
+            background: #dcfce7;
+        }
+
+        .bg-blue span {
+            color: #2563eb;
+        }
+
+        .bg-purple span {
+            color: #7c3aed;
+        }
+
+        .bg-green span {
+            color: #16a34a;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9fafb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .testimonials {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .testimonials h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #222;
+        }
+
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-card img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card blockquote {
+            font-style: italic;
+            color: #444;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .testimonial-card h3 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 10px 0 5px;
+            color: #111;
+        }
+
+        .testimonial-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            padding: 60px 20px;
+            background: #f9fafb;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(80, 112, 255, 0.6);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .stat-card:hover .stat-number {
+            color: #3b82f6;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            color: #444;
+        }
+        nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    }
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        position: relative;
+        z-index: 1000;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #6366f1;
+        text-decoration: none;
+    }
+
+    .menu {
+        display: flex;
+        gap: 25px;
+    }
+
+    .menu a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .menu a:hover {
+        color: #6366f1;
+    }
+
+    .apply-btn {
+        padding: 8px 18px;
+        background: #6366f1;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+    }
+
+    .apply-btn:hover {
+        background: #4f46e5;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        .menu {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            background: #fff;
+            position: absolute;
+            top: 65px;
+            right: 20px;
+            width: 220px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+        }
+
+        .menu.show {
+            display: flex;
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu a {
+            font-size: 1rem;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .menu a:hover {
+            background: #f3f4f6;
+        }
+
+        .menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .apply-btn {
+            display: none;
+        }
+    }
+
+    /* Desktop */
+    @media (min-width: 769px) {
+        .menu-btn {
+            display: none;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <header>
+            <nav>
+                <a href="{{ url_for('home') }}" class="logo">Opex</a>
+                <div class="menu">
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                    <a href="{{ url_for('faq') }}">FAQ</a>
+                </div>
+                <a href="{{ url_for('register') }}" class="apply-btn">Apply Now</a>
+                <button class="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <div class="relative inline-block">
+                <div class="blob"></div>
+                <div class="abba"></div>
+                <h1 class="launch">
+                    Launch Your Career with
+                    <span class="gradient-text">Opex Internships</span>
+                </h1>
+            </div>
+            <p class="abu">
+                Connect with leading experts and gain hands-on experience that
+                transforms your academic knowledge into professional expertise. Join
+                tens of successful interns who started their careers here.
+            </p>
+            <section class="stats">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3 class="stat-number" data-target="50">0+</h3>
+                        <p>Successful Interns</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-number" data-target="95">0%</h3>
+                        <p>Job Placement Rate</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="why-opex">
+            <h2>
+                Why <span>Opex?</span>
+            </h2>
+            <p>
+                Discover what makes an Opex internship a truly transformative
+                experience.
+            </p>
+            <div class="card-container">
+                <div class="card">
+                    <div class="icon bg-blue">
+                        <span class="material-icons">groups</span>
+                    </div>
+                    <h3>Expert Mentorship</h3>
+                    <p>
+                        Learn from the best. Our mentors are industry veterans dedicated
+                        to your growth and development.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="icon bg-purple">
+                        <span class="material-icons">work</span>
+                    </div>
+                    <h3>Real-World Projects</h3>
+                    <p>
+                        Get your hands dirty. You'll work on impactful projects for real
+                        clients, not just make coffee.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="icon bg-green">
+                        <span class="material-icons">lan</span>
+                    </div>
+                    <h3>Networking Opportunities</h3>
+                    <p>
+                        Build your professional network by connecting with leaders,
+                        clients, and fellow interns.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="button-wrapper">
+            <a href="{{ url_for('register') }}" class="btn-primary">Apply Now</a>
+            <a href="{{ url_for('faq') }}" class="btn-secondary">Learn More</a>
+        </div>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+        <section class="testimonials">
+            <h2>What Our Interns Say</h2>
+            <div class="testimonial-container">
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='assets/Isokpehi.jpg') }}" alt="Isokpehi Daniel" />
+                    <blockquote>
+                        "Opex provided an unparalleled learning environment. The
+                        mentorship I received was instrumental in shaping my career path."
+                    </blockquote>
+                    <h3>Isokpehi Daniel</h3>
+                    <p>Data Science Intern, 2025</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='assets/Kolade.jpg') }}" alt="Israel Ajana" />
+                    <blockquote>
+                        "The hands-on experience with real client projects was incredible.
+                        I felt like a valued member of the team from day one."
+                    </blockquote>
+                    <h3>Olunupe Kolade</h3>
+                    <p>Data Analytics Intern, 2025</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='assets/Jegede.jpg') }}" alt="Adekoya Joseph" />
+                    <blockquote>
+                        "The networking opportunities were amazing. I connected with so
+                        many professionals who have become mentors."
+                    </blockquote>
+                    <h3>Joseph Jegede</h3>
+                    <p>Data Analytics Intern, 2025</p>
+                </div>
+            </div>
+            <br><br>
+            <div class="cta-container">
+                <a href="{{ url_for('register') }}" class="cta-button">Apply Now & Start Your Journey</a>
+            </div>
+
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="grid">
+                <div>
+                    <h3 class="text-xl">Opex Consulting</h3>
+                    <p>
+                        Transforming talent into expertise. Join us to build a successful
+                        career in consulting.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('home') }}">About Us</a></li>
+                        <li><a href="{{ url_for('register') }}">Internships</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg">Contact Us</h3>
+                    <ul class="contact space-y-2">
+                        <li>
+                            <span class="material-icons">email</span>
+                            Opexintern@gmail.com
+                        </li>
+                        <li>
+                            <span class="material-icons">phone</span>
+                            +234 812 6740 346
+                        </li>
+                        <li>
+                            <span class="material-icons">location_on</span>
+                            Ikoyi, Lagos
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg">Follow Us</h3>
+                    <div class="social">
+                        <i class="fa-brands fa-github"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom">
+                <p>© 2024 Opex Internships. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://kit.fontawesome.com/c566bde83c.js" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll(".stat-number");
+
+            counters.forEach((counter) => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute("data-target");
+                    const current = +counter.innerText.replace(/\D/g, "") || 0;
+                    const increment = Math.ceil(target / 80);
+
+                    if (current < target) {
+                        counter.innerText =
+                            current +
+                            increment +
+                            (counter.innerText.includes("%") ? "%" : "+");
+                        setTimeout(updateCount, 40);
+                    } else {
+                        counter.innerText =
+                            target + (counter.innerText.includes("%") ? "%" : "+");
+                    }
+                };
+
+                updateCount();
+            });
+        });
+        const menuBtn = document.querySelector('.menu-btn');
+        const menu = document.querySelector('.menu');
+        const icon = menuBtn.querySelector('.material-icons');
+
+        menuBtn.addEventListener('click', () => {
+            menu.classList.toggle('show');
+            // toggle between hamburger and X
+            icon.textContent = menu.classList.contains('show') ? 'close' : 'menu';
+        });
+    </script>
+</body>
+</html>

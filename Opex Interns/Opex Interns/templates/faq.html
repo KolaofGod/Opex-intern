@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Opex Internships - FAQ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link rel="stylesheet" href="../static/style.css">
+<style>
+       body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  padding: 8px 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.search-box:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;       /* removes the blue border */
+  background: transparent;
+  font-size: 16px;
+  padding: 8px;
+}
+
+.search-box input:focus {
+  box-shadow: none;    /* ensures no extra square */
+}
+
+    details {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+summary {
+  padding: 18px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  list-style: none;
+  position: relative;
+}
+
+summary::marker {
+  display: none; /* hides default triangle */
+}
+
+summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: bold;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #444;
+  transition: transform 0.3s ease, content 0.3s ease;
+}
+
+details[open] summary::after {
+  content: "–";
+  color: #0077ff;
+}
+
+details p {
+  padding: 0 20px 15px 20px;
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+  font-size: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+           #fq-asked {
+            text-align: center;
+        }
+
+        #fq-asked h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        #fq-asked h2 span {
+            color: #6366f1;
+        }
+.menu {
+    display: flex;
+    gap: 25px;
+  }
+
+  .menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .menu a:hover {
+    color: #6366f1;
+  }
+
+  .apply-btn {
+    padding: 8px 18px;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s;
+  }
+
+  .apply-btn:hover {
+    background: #4f46e5;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .menu {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      background: #fff;
+      position: absolute;
+      top: 65px;
+      right: 20px;
+      width: 220px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transform: scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .menu.show {
+      display: flex;
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu a {
+      font-size: 1rem;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .menu a:hover {
+      background: #f3f4f6;
+    }
+
+    .menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.8rem;
+      color: #333;
+    }
+
+    .apply-btn {
+      display: none;
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 769px) {
+    .menu-btn {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="min-h-screen">
+ <header>
+            <nav>
+                <a href="#" class="logo">Opex</a>
+                <div class="menu">
+                    <a href="index.html">Home</a>
+                    <a href="register.html">Register</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+                <button class="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+            </nav>
+        </header>
+<div class="faq-container">
+    <section id="fq-asked">
+        <h2> Frequently asked <span>Questions</span> </h2>
+    </section>  
+<br>
+    <div class="search-box">
+  <input type="text" placeholder="🔍 Search for questions">
+</div>
+
+
+    <details>
+      <summary>What is the Opex Consulting internship program?</summary>
+      <p>The Opex Consulting internship program is designed to provide students with practical industry experience...</p>
+    </details>
+
+    <details>
+      <summary>What are the eligibility requirements for the internship?</summary>
+      <p>Applicants must be university students or recent graduates with a strong interest in consulting...</p>
+    </details>
+
+    <details>
+      <summary>How do I apply for the internship?</summary>
+      <p>You can apply by submitting your resume and cover letter to our official email or through our application portal...</p>
+    </details>
+
+    <details>
+      <summary>What is the timeline for the application process?</summary>
+      <p>The application process typically spans 4–6 weeks including submission, review, and interviews...</p>
+    </details>
+
+    <details>
+      <summary>What can I expect during the internship?</summary>
+      <p>Interns will gain hands-on project experience, mentorship, and skill-building opportunities in consulting...</p>
+    </details>
+<br>
+    <p class="contact">Still have questions? Contact us at <a href="mailto:Opexintern@gmail.com">Opexintern@gmail.com</a></p>
+  </div>
+<footer>
+        <div class="container">
+            <div class="grid">
+                <div>
+                    <h3 class="text-xl">Opex Consulting</h3>
+                    <p>
+                        Transforming talent into expertise. Join us to build a successful
+                        career in consulting.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html">About Us</a></li>
+                        <li><a href="register.html">Internships</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg">Contact Us</h3>
+                    <ul class="contact space-y-2">
+                        <li>
+                            <span class="material-icons">email</span>
+                            Opexintern@gmail.com
+                        </li>
+                        <li>
+                            <span class="material-icons">phone</span>
+                            +234 812 6740 346
+                        </li>
+                        <li>
+                            <span class="material-icons">location_on</span>
+                            Ikoyi, Lagos
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg">Follow Us</h3>
+                    <div class="social">
+                        <i class="fa-brands fa-github"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom">
+                <p>© 2024 Opex Internships. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+               const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.querySelector('.menu');
+  const icon = menuBtn.querySelector('.material-icons');
+
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('show');
+    // toggle between hamburger and X
+    icon.textContent = menu.classList.contains('show') ? 'close' : 'menu';
+  });
+    </script>
+    <script src="https://kit.fontawesome.com/c566bde83c.js" crossorigin="anonymous"></script>
+
+</body></html>
